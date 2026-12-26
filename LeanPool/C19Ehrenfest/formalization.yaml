@@ -29,3 +29,6 @@ automation:
   - method: other
     notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs
       and local port.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
