@@ -1,0 +1,31 @@
+version: v0.4
+project:
+  name: Free-packet Ehrenfest dynamics on the C19 lattice
+  description: The native centered action tangent evolves normalized transverse packets
+    on the infinite C19 lattice. The site-weighted intensity center has exact affine
+    drift, the bond phase-current momentum is conserved, and a quantitative long-wave
+    bound recovers the free Ehrenfest law.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: LeanEhrenfestDerivation
+  id: https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b
+  relationship: other
+  note: Upstream Lean formalization.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EhrenfestChallenge.lattice_motion
+  - declaration: EhrenfestChallenge.lattice_momentum_conserved
+  - declaration: EhrenfestChallenge.continuum_displacement_bound
+automation:
+  methods:
+  - method: other
+    notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs
+      and local port.

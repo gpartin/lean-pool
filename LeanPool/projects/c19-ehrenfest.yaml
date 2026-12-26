@@ -1,0 +1,43 @@
+slug: c19-ehrenfest
+title: Free-packet Ehrenfest dynamics on the C19 lattice
+summary: The native centered action tangent evolves normalized transverse packets
+  on the infinite C19 lattice. The site-weighted intensity center has exact affine
+  drift, the bond phase-current momentum is conserved, and a quantitative long-wave
+  bound recovers the free Ehrenfest law.
+branch: mathematical physics
+entry_module: LeanPool.C19Ehrenfest
+authors:
+- G. D. Partin
+source:
+  title: LeanEhrenfestDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b
+  github_repo: gpartin/LeanEhrenfestDerivation
+  commit: 8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean
+  proofs and local port.
+main_declarations:
+- EhrenfestChallenge.lattice_motion
+- EhrenfestChallenge.lattice_momentum_conserved
+- EhrenfestChallenge.continuum_displacement_bound
+main_results:
+- declaration: EhrenfestChallenge.lattice_motion
+  informal: The actual infinite-lattice position moment of a free positive-frequency
+    transverse packet is affine in integer time, with the rate derived from the centered
+    characteristic root.
+- declaration: EhrenfestChallenge.lattice_momentum_conserved
+  informal: The calibrated mean bond momentum of the same evolving packet is conserved.
+- declaration: EhrenfestChallenge.continuum_displacement_bound
+  informal: An explicit time-and-band error controls the difference between native
+    displacement and the free Schrödinger momentum law for one packet.
+tags:
+- mathematical-physics
+- lattice-waves
+- fourier-analysis
+msc:
+- 81Q05
+- 39A14
