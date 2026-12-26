@@ -36,37 +36,6 @@ private theorem sin_linear_error (x : ℝ) : |Real.sin x - x| ≤ |x|^3 / 6 := b
       abs_of_nonneg (by linarith [Real.sin_le hneg, Real.sin_neg x] : 0 ≤ Real.sin x - x)]
     linarith
 
-private theorem angle_linear_sum (u : Fin 3 → ℝ) (a : Fin 3) :
-    ∑ d : C19Neighbor, c19Weight d * (c19Coord a d : ℝ) *
-      LeanDirac.c19PhaseAngle (radians u) d = 12 * radians u a := by
-  unfold LeanDirac.c19PhaseAngle
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  have h (b : Fin 3) : ∑ d : C19Neighbor, c19Weight d * (c19Coord a d : ℝ) *
-      (radians u b * (c19Coord b d : ℝ)) =
-      radians u b * (LeanDirac.c19SecondMoment a b : ℝ) := by
-    unfold LeanDirac.c19SecondMoment
-    rw [Int.cast_sum, Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro d _
-    change LeanDirac.c19Weight d * (LeanDirac.c19Coord a d : ℝ) *
-      (radians u b * (LeanDirac.c19Coord b d : ℝ)) = _
-    rw [LeanDirac.c19_weight_is_integer_weight]
-    push_cast
-    ring
-  calc
-    _ = ∑ b : Fin 3, radians u b * (LeanDirac.c19SecondMoment a b : ℝ) :=
-      Finset.sum_congr rfl fun b _ => h b
-    _ = _ := by
-      rw [Finset.sum_eq_single a]
-      · rw [LeanDirac.c19_second_moment_isotropic, ite_eq_left rfl]
-        push_cast
-        ring
-      · intro b _ hab
-        rw [LeanDirac.c19_second_moment_isotropic, ite_eq_right (Ne.symm hab),
-          Int.cast_zero, mul_zero]
-      · simp
-
 private theorem coordinate_le_one (a : Fin 3) (d : C19Neighbor) :
     |(c19Coord a d : ℝ)| ≤ 1 := by
   change |(LeanDirac.c19Coord a d : ℝ)| ≤ 1
@@ -81,7 +50,9 @@ theorem momentum_calibration (u : Fin 3 → ℝ) (a : Fin 3) (r : ℝ) (hr : 0 �
     simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_im, Complex.I_re, mul_one, mul_zero, add_zero,
       zero_add, e]
-  have hl := angle_linear_sum u a
+  have hl : (∑ d : C19Neighbor, c19Weight d * (c19Coord a d : ℝ) * e d) =
+      12 * radians u a :=
+    LeanDirac.c19_linear_axis_moment (radians u) a
   unfold momentumSymbol
   simp_rw [hf]
   have hid :
