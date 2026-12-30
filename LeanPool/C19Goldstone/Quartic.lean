@@ -16,6 +16,7 @@ namespace C19Goldstone
 open C19Jeans C19Bogoliubov C19Core.CoarseGraining Polynomial
 noncomputable section
 
+/-- The temporal spectral determinant at spatial symbol `k`, as a polynomial. -/
 def determinantPoly (k : ℝ) : ℝ[X] :=
   ((C (carrierCos seed) * X + C (matterSpatial seed k + 2 * occupation seed)) *
       (X + C (chiSpatial seed k + chiRadial seed)) -

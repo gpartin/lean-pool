@@ -16,6 +16,7 @@ open C19Jeans C19Bogoliubov C19Core.CoarseGraining Complex Filter Set
 open scoped Topology
 noncomputable section
 
+/-- The odd temporal factor at spatial symbol `k` and slope `s`. -/
 def oddFactor (k s : ℝ) : ℂ := temporalOdd (-k * s) (tone k s)
 
 /-- Scaling by the native odd temporal factor removes the singular amplitude
@@ -92,6 +93,7 @@ theorem odd_factor_tendsto_zero {l r s : ℝ} (hs : IsolatedSlope l r s) :
   have hzero : temporalOdd 0 (1 : ℂ) = 0 := by norm_num [temporalOdd, timeStep]
   simpa only [Function.comp_def, oddFactor, hzero] using h
 
+/-- The regularized matter-phase amplitude on the finite-pitch branch. -/
 def regularMatterPhase (k s : ℝ) : ℝ :=
   s * (timeFactor - k * s) * regulatorGap seed s / phaseBlock seed s
 
