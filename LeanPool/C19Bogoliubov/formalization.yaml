@@ -16,6 +16,10 @@ sources:
   id: https://github.com/gpartin/LeanBogoliubovDerivation
   relationship: other
   note: Original MIT-licensed formalization at owner commit 49bc04b5bfc5b7b417d068f0439aea312151efdf.
+- title: N. Bogoliubov, On the Theory of Superfluidity (1947)
+  id: https://ufn.ru/dates/pdf/j_phys_ussr/j_phys_ussr_1947_11_1/3_bogolubov_j_phys_ussr_1947_11_1_23.pdf
+  relationship: other
+  note: Historical dispersion comparison; no quantum Bose gas theorem is claimed here.
 related_formalizations:
 - name: LeanPool C19Core
   id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core

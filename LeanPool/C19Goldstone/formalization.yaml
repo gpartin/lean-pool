@@ -16,6 +16,10 @@ sources:
   id: https://github.com/gpartin/LeanGoldstoneDerivation
   relationship: other
   note: Original MIT-licensed formalization at owner commit f09d589af3185a4defd0c603f5ddede08e913eb8.
+- title: J. Goldstone, Field Theories with Superconductor Solutions (1961)
+  id: https://doi.org/10.1007/BF02812722
+  relationship: other
+  note: Historical symmetry and gapless-mode comparison; this proof is a classical prepared-orbit result.
 related_formalizations:
 - name: LeanPool C19Core
   id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
