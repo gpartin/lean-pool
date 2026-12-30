@@ -20,14 +20,14 @@ public theorem problem_two_classical_phase_branches :
     ∃ slow fast,
       PhaseBranch (64 / 1000) (65 / 1000) slow ∧
       PhaseBranch (2486 / 1000) (2487 / 1000) fast :=
-  sorry -- C19Goldstone.two_classical_phase_branches
+  sorry
 
 /-- Every real root of the four-row determinant has a unit native multiplier. -/
 public theorem problem_all_real_temporal_roots_unit :
     ∀ {k d : ℝ}, 0 < k → k < 48 → determinant seed k d = 0 →
       MultiplierLaw d (unitMultiplier d) ∧
       Complex.normSq (unitMultiplier d) = 1 :=
-  sorry -- C19Goldstone.all_real_temporal_roots_unit
+  sorry
 
 /-- The periodic cycle grows in native cells. -/
 public theorem problem_periodic_cycle_cells_diverge :

@@ -18,7 +18,7 @@ open scoped Topology
 /-- Both coefficients of the resolved density-wave law are positive. -/
 public theorem problem_bogoliubov_coefficients_positive :
     0 < soundSpeedSq ∧ 0 < dispersionCoefficient :=
-  sorry -- C19Bogoliubov.bogoliubov_coefficients_positive
+  sorry
 
 /-- The exact live mode converges at each positive resolved wave number on the
 near-critical occupied family. This is not a fixed-background limit. -/
