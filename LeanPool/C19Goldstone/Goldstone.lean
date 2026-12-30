@@ -119,14 +119,14 @@ theorem phase_branch_of_isolated {lo hi s : ℝ} (hs : IsolatedSlope lo hi s)
     limiting_matter_angular_nonzero hs hb,
     real_phase_launch_limit hs hb hband,
     real_phase_launch_nonzero hs hb, ?_, ?_⟩
-  filter_upwards [periodic_root_exact hs, periodic_small_symbol] with n hn hk
-  obtain ⟨u, hu⟩ := exact_sound (periodic_spatial_mode n)
-    (axis_ripple_origin (n + 3) 1) hk (hband _ hn.1) hn.2
-  exact ⟨u, hu, scaled_eigen_modal_rows hk (hband _ hn.1) hn.2⟩
-  filter_upwards [periodic_root_exact hs, periodic_small_symbol] with n hn hk
-  exact (scaled_mode_exact_history (periodicC19Geometry (n + 3))
-    (axisRipple (n + 3) 1) (periodic_spatial_mode n) hk
-    (hband _ hn.1) hn.2).2.1
+  · filter_upwards [periodic_root_exact hs, periodic_small_symbol] with n hn hk
+    obtain ⟨u, hu⟩ := exact_sound (periodic_spatial_mode n)
+      (axis_ripple_origin (n + 3) 1) hk (hband _ hn.1) hn.2
+    exact ⟨u, hu, scaled_eigen_modal_rows hk (hband _ hn.1) hn.2⟩
+  · filter_upwards [periodic_root_exact hs, periodic_small_symbol] with n hn hk
+    exact (scaled_mode_exact_history (periodicC19Geometry (n + 3))
+      (axisRipple (n + 3) 1) (periodic_spatial_mode n) hk
+      (hband _ hn.1) hn.2).2.1
 
 /-- Two distinct exact live branches of the same occupied action have the
 classical symmetry-to-gapless-mode certificate. No quantum particle or
