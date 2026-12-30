@@ -56,7 +56,7 @@ theorem chi_phase_rows (b : ℝ) (n : ℕ) :
 
 /-- On the same occupied V3.7 orbit, each zero mode is the derivative of an
 exact nonlinear history, with both Ψ and χ governed by the unmodified update. -/
-theorem matter_phase_exact_derivative {Site : Type} [Fintype Site]
+theorem matter_phase_exact_derivative {Site : Type}
     (g : C19Lattice Site) (n : ℕ) :
     HistoryDerivative (fun _ : Site => 1) (matterPhase seed)
       (fun x => nativeModeHistory g seed (fun _ => 1)
@@ -64,7 +64,7 @@ theorem matter_phase_exact_derivative {Site : Type} [Fintype Site]
   exact_history_derivative seed_background (constant_spatial_mode g)
     (fun _ => matterPhase seed) (matter_phase_rows seed) n
 
-theorem chi_phase_exact_derivative {Site : Type} [Fintype Site]
+theorem chi_phase_exact_derivative {Site : Type}
     (g : C19Lattice Site) (n : ℕ) :
     HistoryDerivative (fun _ : Site => 1) (chiPhase seed)
       (fun x => nativeModeHistory g seed (fun _ => 1)
