@@ -136,7 +136,8 @@ theorem positive_principal_phase {k s : ℝ} (hks : 0 < k * s) (hsmall : k * s <
   have ht : 0 < a := by dsimp [a]; positivity [time_pos]
   have h₁ : a ^ 2 = timeStep ^ 2 * (k * s) / 4 := by
     dsimp [a]
-    rw [show (timeStep * Real.sqrt (k * s) / 2) ^ 2 = timeStep ^ 2 * (Real.sqrt (k * s)) ^ 2 / 4 by ring,
+    rw [show (timeStep * Real.sqrt (k * s) / 2) ^ 2 =
+      timeStep ^ 2 * (Real.sqrt (k * s)) ^ 2 / 4 by ring,
       Real.sq_sqrt hks.le]
   have ha : a < 1 := by
     apply lt_of_pow_lt_pow_left₀ 2 (by norm_num)
@@ -181,7 +182,8 @@ theorem acoustic_phase_speed {l r s : ℝ} (hs : IsolatedSlope l r s) (hl : 0 < 
       atTop (𝓝 0) := by
     simpa using ((tendsto_const_nhds (x := timeStep)).mul hsqrt).div_const (2 : ℝ)
   have ha := phaseSinc_continuous_zero.tendsto.comp hz
-  have hsinc := Real.continuous_sinc.continuousAt.tendsto.comp (pitch_tendsto_zero.div_const (2 : ℝ))
+  have hsinc := Real.continuous_sinc.continuousAt.tendsto.comp
+    (pitch_tendsto_zero.div_const (2 : ℝ))
   have h₀ := Real.continuous_sqrt.continuousAt.tendsto.comp
     ((tendsto_const_nhds (x := (6 : ℝ))).mul hu)
   have hlim : Tendsto (fun n => Real.sqrt (6 * periodicRoot l r s n)*
@@ -230,7 +232,8 @@ theorem two_matter_sound_speeds :
       Tendsto (fun n => measuredFrequency (periodicSymbol n)
         (periodicRoot (64 / 1000) (65 / 1000) slow n) / pitch n) atTop (𝓝 (Real.sqrt (6 * slow))) ∧
       Tendsto (fun n => measuredFrequency (periodicSymbol n)
-        (periodicRoot (2486 / 1000) (2487 / 1000) fast n) / pitch n) atTop (𝓝 (Real.sqrt (6 * fast))) ∧
+        (periodicRoot (2486 / 1000) (2487 / 1000) fast n) / pitch n)
+        atTop (𝓝 (Real.sqrt (6 * fast))) ∧
       (∀ᶠ n in atTop, ∃ u v,
         LiveSound (periodicC19Geometry (n + 3)) (axisRipple (n + 3) 1) 0 seed (periodicSymbol n)
           (periodicRoot (64 / 1000) (65 / 1000) slow n) u ∧

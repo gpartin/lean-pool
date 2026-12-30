@@ -57,7 +57,8 @@ def radialLinear (b s : ℝ) : ℝ :=
 /-- Rescaled determinant at spatial symbol `k` and restoring rate `-k*s`. -/
 def acoustic (b k s : ℝ) : ℝ :=
   (radialRest b + k * radialLinear b s + k ^ 2 * phaseBlock b s) * phaseBlock b s -
-    carrierSinSq b * s * (timeFactor - k * s) * (chiRadial b + k * regulatorGap b s) * regulatorGap b s
+    carrierSinSq b * s * (timeFactor - k * s) *
+      (chiRadial b + k * regulatorGap b s) * regulatorGap b s
 
 theorem phase_diagonal_restore (b k s : ℝ) :
     phaseDiagonal b k (-k * s) = k * regulatorGap b s := by

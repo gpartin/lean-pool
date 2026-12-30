@@ -170,7 +170,8 @@ theorem bogoliubov_live_limit (ξ : ℝ) (hξ : 0 < ξ) :
         (tone (periodicSymbol n) (waveSlope ξ n)).re ∧
       timeStep * (resolution ξ n * slowFrequency ξ n) ∈ Ioo 0 Real.pi) ∧
     Tendsto (fun n => (slowFrequency ξ n) ^ 2) atTop (𝓝 (bogoliubovFrequencySq ξ)) := by
-  refine ⟨?_, native_critical_mode hξ, critical_phase_readout hξ, slow_frequency_squared_converges hξ⟩
+  refine ⟨?_, native_critical_mode hξ, critical_phase_readout hξ,
+    slow_frequency_squared_converges hξ⟩
   intro n
   rw [resolution, Real.sqrt_sq (div_nonneg (pitch_pos n).le hξ.le)]
   field_simp [hξ.ne']

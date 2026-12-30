@@ -77,7 +77,8 @@ theorem critical_determinant_limit (ξ s : ℝ) :
 /-- For every tolerance, actual centered roots enter it at all sufficiently fine boxes. -/
 theorem critical_roots_inside (ξ : ℝ) {eps : ℝ} (he : 0 < eps) :
     ∀ᶠ n in atTop, ∃ s, s ∈ Ioo (limitingSlope ξ / 2) (limitingSlope ξ + 1) ∧
-      |s - limitingSlope ξ| < eps ∧ criticalAcoustic (resolution ξ n) (resolvedSymbol ξ n) s = 0 := by
+      |s - limitingSlope ξ| < eps ∧
+      criticalAcoustic (resolution ξ n) (resolvedSymbol ξ n) s = 0 := by
   let v := limitingSlope ξ
   let δ := min (eps / 2) (min (v / 4) (1 / 2))
   let a := v - δ
@@ -152,7 +153,8 @@ theorem wave_slope_eventual {ξ : ℝ} (hξ : 0 < ξ) : ∀ᶠ n in atTop, 0 < w
   exact mul_pos (resolution_positive hξ n) hn.1
 
 theorem native_rate_eventual {ξ : ℝ} (hξ : 0 < ξ) :
-    ∀ᶠ n in atTop, 0 < periodicSymbol n * waveSlope ξ n ∧ periodicSymbol n * waveSlope ξ n < 1 / 2 := by
+    ∀ᶠ n in atTop, 0 < periodicSymbol n * waveSlope ξ n ∧
+      periodicSymbol n * waveSlope ξ n < 1 / 2 := by
   have h : Tendsto (fun n => periodicSymbol n * waveSlope ξ n) atTop (𝓝 (0 : ℝ)) := by
     simpa using periodic_symbol_tendsto_zero.mul (wave_slope_tendsto_zero ξ)
   filter_upwards [wave_slope_eventual hξ, h.eventually (gt_mem_nhds (by norm_num : (0 : ℝ)<1 / 2))]

@@ -29,7 +29,8 @@ structure IsolatedSlope (lo hi s : ℝ) : Prop where
   /-- The limiting coupled polynomial vanishes at the indicated rate. -/
   root : acousticLimit seed s = 0
   /-- The derivative has the same nonzero sign throughout the enclosure. -/
-  difference_sign : (∀ x ∈ Ioo lo hi, effectiveInertia seed * (x + s) - linearCoefficient seed < 0) ∨
+  difference_sign : (∀ x ∈ Ioo lo hi,
+    effectiveInertia seed * (x + s) - linearCoefficient seed < 0) ∨
     (∀ x ∈ Ioo lo hi, 0 < effectiveInertia seed * (x + s) - linearCoefficient seed)
 
 theorem seed_effective_inertia_bounds : 9 < effectiveInertia seed ∧ effectiveInertia seed < 10 := by
@@ -135,7 +136,8 @@ theorem persistent_root {l r s eps : ℝ} (hs : IsolatedSlope l r s) (he : 0 < e
   have hab : a < b := by dsimp [a, b]; linarith
   have hlaw (x : ℝ) :
       acoustic seed 0 x =
-        radialRest seed * ((x - s) * (effectiveInertia seed * (x + s) - linearCoefficient seed)) := by
+        radialRest seed * ((x - s) *
+          (effectiveInertia seed * (x + s) - linearCoefficient seed)) := by
     rw [acoustic_at_zero seed_rest_positive.ne']
     have hh := limiting_difference seed x s
     rw [hs.root, sub_zero] at hh

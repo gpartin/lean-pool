@@ -71,7 +71,8 @@ theorem periodic_symbol_tendsto_zero : Tendsto periodicSymbol atTop (𝓝 0) := 
   simpa only [axisStencilRate, Real.cos_zero, sub_self, mul_zero, zero_div] using he
 
 theorem periodic_small_symbol : ∀ᶠ n in atTop, periodicSymbol n ∈ Ioo (0 : ℝ) (1 / 8) := by
-  filter_upwards [periodic_symbol_tendsto_zero.eventually (gt_mem_nhds (by norm_num : (0 : ℝ)<1 / 8))]
+  filter_upwards [periodic_symbol_tendsto_zero.eventually
+    (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 8))]
     with n hn
   exact ⟨periodic_symbol_positive n, hn⟩
 

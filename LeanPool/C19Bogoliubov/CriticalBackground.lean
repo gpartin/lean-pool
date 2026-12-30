@@ -38,7 +38,8 @@ def criticalDensity (t : ℝ) : ℝ := 361 - criticalDistance - t
 
 /-- Difference quotient of the bare well slope at the restoring threshold. -/
 def wellRise (t : ℝ) : ℝ :=
-  (15 / 19 ^ 8) * (4 * criticalDistance ^ 3 + 6 * criticalDistance ^ 2 * t + 4 * criticalDistance * t ^ 2 + t ^ 3)
+  (15 / 19 ^ 8) * (4 * criticalDistance ^ 3 + 6 * criticalDistance ^ 2 * t +
+    4 * criticalDistance * t ^ 2 + t ^ 3)
 
 theorem critical_density_continuous : Continuous criticalDensity := by
   unfold criticalDensity
@@ -179,7 +180,8 @@ theorem critical_regulator_stiffness_positive : 0 < regulatorStiffness (critical
 /-- The exact near-critical determinant with the vanishing common factors removed. -/
 def criticalAcoustic (t k s : ℝ) : ℝ :=
   let b := criticalDensity t
-  (scaledRadialRest t + k * radialLinear b (t * s) + t * k ^ 2 * phaseBlock b (t * s)) * phaseBlock b (t * s) -
+  (scaledRadialRest t + k * radialLinear b (t * s) +
+    t * k ^ 2 * phaseBlock b (t * s)) * phaseBlock b (t * s) -
     carrierSinSq b * s * (timeFactor - t ^ 2 * k * s)*
       (chiRadial b + t * k * regulatorGap b (t * s)) * regulatorGap b (t * s)
 
