@@ -43,7 +43,7 @@ theorem nearby_distinct_background (ε : ℝ) (hε : 0 < ε) :
   have ht : 0 < t := by dsimp [t]; positivity
   have htd : t < δ := by dsimp [t]; have h := min_le_left δ ε; linarith
   have hte : t < ε := by dsimp [t]; have h := min_le_right δ ε; linarith
-  refine ⟨seed+t, by linarith, by linarith, ?_⟩
+  refine ⟨seed + t, by linarith, by linarith, ?_⟩
   apply hball
   rw [Metric.mem_ball]
   simp [abs_of_pos ht, htd]
@@ -63,7 +63,7 @@ theorem no_unique_local_chi_selection {Site : Type} [Fintype Site]
     (g : C19Lattice Site) (i : Site) (ε : ℝ) (hε : 0 < ε) :
     ∃ b : ℝ, seed < b ∧ b < seed + ε ∧ Background b ∧
       (∀ n, LeanGauge.advance timeStep (c19Bond g)
-        (history b n) (history b (n+1)) = history b (n+2)) ∧
+        (history b n) (history b (n + 1)) = history b (n + 2)) ∧
       ¬ Tendsto (fun n : ℕ => normSq ((history b n).chi i 1))
         atTop (𝓝 seed) := by
   obtain ⟨b, hs, he, hb⟩ := nearby_distinct_background ε hε

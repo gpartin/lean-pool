@@ -21,7 +21,7 @@ the inertia induced by the occupied matter carrier. -/
 theorem acoustic_phase_block_identity (b s : ℝ) (hr : radialRest b ≠ 0) :
     radialRest b * acousticLimit b s =
       radialRest b * phaseBlock b s -
-        carrierSinSq b*timeFactor*chiRadial b*s*regulatorGap b s := by
+        carrierSinSq b * timeFactor * chiRadial b * s * regulatorGap b s := by
   unfold acousticLimit phaseBlock matterGap regulatorGap effectiveInertia
   field_simp [hr]
   ring
@@ -39,10 +39,10 @@ theorem limiting_phase_block_nonzero {l r s : ℝ} (hs : IsolatedSlope l r s)
   have hchi0 : 0 < chiRadial seed := lt_trans (by norm_num) hchi
   have hcar := seed_carrier_sine_positive
   have htime : 0 < timeFactor := by norm_num [timeFactor, timeStep]
-  have hn : carrierSinSq seed*timeFactor*chiRadial seed*s*regulatorGap seed s ≠ 0 :=
+  have hn : carrierSinSq seed * timeFactor * chiRadial seed * s * regulatorGap seed s ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero
       (mul_ne_zero hcar.ne' htime.ne') hchi0.ne') hpos.ne') hreg
-  have he0 : carrierSinSq seed*timeFactor*chiRadial seed*s*regulatorGap seed s = 0 := by
+  have he0 : carrierSinSq seed * timeFactor * chiRadial seed * s * regulatorGap seed s = 0 := by
     linarith [he]
   exact hn he0
 
@@ -68,28 +68,28 @@ theorem two_live_frequencies_close :
     ∃ slow fast : ℝ,
       slow ∈ slowBand ∧ fast ∈ fastBand ∧
       Tendsto (fun n => measuredFrequency (periodicSymbol n)
-        (periodicRoot (64/1000) (65/1000) slow n)) atTop (𝓝 0) ∧
+        (periodicRoot (64 / 1000) (65 / 1000) slow n)) atTop (𝓝 0) ∧
       Tendsto (fun n => measuredFrequency (periodicSymbol n)
-        (periodicRoot (2486/1000) (2487/1000) fast n)) atTop (𝓝 0) ∧
+        (periodicRoot (2486 / 1000) (2487 / 1000) fast n)) atTop (𝓝 0) ∧
       (∀ᶠ n in atTop, ∃ u v,
-        LiveSound (periodicC19Geometry (n+3)) (axisRipple (n+3) 1) 0 seed
-          (periodicSymbol n) (periodicRoot (64/1000) (65/1000) slow n) u ∧
-        LiveSound (periodicC19Geometry (n+3)) (axisRipple (n+3) 1) 0 seed
-          (periodicSymbol n) (periodicRoot (2486/1000) (2487/1000) fast n) v) := by
-  obtain ⟨slow,hs⟩ := slow_slope_exists
-  obtain ⟨fast,hf⟩ := fast_slope_exists
+        LiveSound (periodicC19Geometry (n + 3)) (axisRipple (n + 3) 1) 0 seed
+          (periodicSymbol n) (periodicRoot (64 / 1000) (65 / 1000) slow n) u ∧
+        LiveSound (periodicC19Geometry (n + 3)) (axisRipple (n + 3) 1) 0 seed
+          (periodicSymbol n) (periodicRoot (2486 / 1000) (2487 / 1000) fast n) v) := by
+  obtain ⟨slow, hs⟩ := slow_slope_exists
+  obtain ⟨fast, hf⟩ := fast_slope_exists
   -- The provider's existential witnesses are not silently substituted for
   -- the slope witnesses here; we build the live histories from these roots.
-  refine ⟨slow,fast,hs.interior,hf.interior,
+  refine ⟨slow, fast, hs.interior, hf.interior,
     frequency_tendsto_zero hs (by norm_num),
-    frequency_tendsto_zero hf (by norm_num),?_⟩
+    frequency_tendsto_zero hf (by norm_num), ?_⟩
   filter_upwards [periodic_root_exact hs, periodic_root_exact hf, periodic_small_symbol]
     with n hslow hfast hk
-  obtain ⟨u,hu⟩ := exact_sound (periodic_spatial_mode n) (axis_ripple_origin (n+3) 1)
+  obtain ⟨u, hu⟩ := exact_sound (periodic_spatial_mode n) (axis_ripple_origin (n + 3) 1)
     hk (Or.inl hslow.1) hslow.2
-  obtain ⟨v,hv⟩ := exact_sound (periodic_spatial_mode n) (axis_ripple_origin (n+3) 1)
+  obtain ⟨v, hv⟩ := exact_sound (periodic_spatial_mode n) (axis_ripple_origin (n + 3) 1)
     hk (Or.inr hfast.1) hfast.2
-  exact ⟨u,v,hu,hv⟩
+  exact ⟨u, v, hu, hv⟩
 
 end
 end C19Goldstone

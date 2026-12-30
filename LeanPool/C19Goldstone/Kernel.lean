@@ -19,9 +19,9 @@ noncomputable section
 equations are the radial block of the *same* four-row live tangent. -/
 theorem static_radial_rows (b : ℝ) (u : Components ℝ)
     (hu : RippleRows b 0 (fun _ => u) 0) :
-    2*occupation b*u.matterRadial + realMix b 0*u.chiRadial = 0 ∧
-    chiRadial b*u.chiRadial + realMix b 0*u.matterRadial = 0 := by
-  rcases hu with ⟨ha,_,hc,_⟩
+    2 * occupation b * u.matterRadial + realMix b 0 * u.chiRadial = 0 ∧
+    chiRadial b * u.chiRadial + realMix b 0 * u.matterRadial = 0 := by
+  rcases hu with ⟨ha, _, hc, _⟩
   constructor
   · simp [SecondDifference, FirstDifference, matterSpatial, timeStep] at ha
     nlinarith [ha]
@@ -34,11 +34,11 @@ amplitude direction. -/
 theorem static_kernel_is_phase (u : Components ℝ)
     (hu : RippleRows seed 0 (fun _ => u) 0) :
     u.matterRadial = 0 ∧ u.chiRadial = 0 := by
-  obtain ⟨ha,hc⟩ := static_radial_rows seed u hu
-  have hm : realMix seed 0 ^ 2 = 4*occupation seed*seed := by
+  obtain ⟨ha, hc⟩ := static_radial_rows seed u hu
+  have hm : realMix seed 0 ^ 2 = 4 * occupation seed * seed := by
     rw [realMix_sq seed_background]
     ring
-  have hd : 2*occupation seed*chiRadial seed-realMix seed 0^2 = radialRest seed := by
+  have hd : 2 * occupation seed * chiRadial seed - realMix seed 0 ^ 2 = radialRest seed := by
     rw [hm]
     unfold radialRest
     ring

@@ -17,13 +17,13 @@ open C19Jeans C19Bogoliubov C19Core.CoarseGraining Polynomial
 noncomputable section
 
 def determinantPoly (k : ℝ) : ℝ[X] :=
-  ((C (carrierCos seed) * X + C (matterSpatial seed k + 2*occupation seed)) *
+  ((C (carrierCos seed) * X + C (matterSpatial seed k + 2 * occupation seed)) *
       (X + C (chiSpatial seed k + chiRadial seed)) -
-      C (occupation seed * seed * (2+gamma*k)^2)) *
+      C (occupation seed * seed * (2 + gamma * k) ^ 2)) *
     ((C (carrierCos seed) * X + C (matterSpatial seed k)) *
       (X + C (chiSpatial seed k)) -
-      C (occupation seed * seed * (gamma*k)^2)) +
-    C (carrierSinSq seed) * X * (C (4/timeStep^2) + X) *
+      C (occupation seed * seed * (gamma * k) ^ 2)) +
+    C (carrierSinSq seed) * X * (C (4 / timeStep ^ 2) + X) *
       (X + C (chiSpatial seed k + chiRadial seed)) *
       (X + C (chiSpatial seed k))
 
@@ -48,13 +48,13 @@ theorem all_real_temporal_roots_in_unit_band {k d : ℝ}
     -1444 < d ∧ d < 0 := by
   obtain ⟨d₁, d₂, d₃, d₄, hz₁, h₁, hz₂, h₂, hz₃, h₃, hz₄, h₄⟩ :=
     four_stable_root_intervals hk hmax
-  have h12 : d₁ < d₂ := by linarith [h₁.2,h₂.1]
-  have h23 : d₂ < d₃ := by linarith [h₂.2,h₃.1,hmax]
-  have h34 : d₃ < d₄ := by linarith [h₃.2,h₄.1,hk]
+  have h12 : d₁ < d₂ := by linarith [h₁.2, h₂.1]
+  have h23 : d₂ < d₃ := by linarith [h₂.2, h₃.1, hmax]
+  have h34 : d₃ < d₄ := by linarith [h₃.2, h₄.1, hk]
   have h13 : d₁ < d₃ := lt_trans h12 h23
   have h14 : d₁ < d₄ := lt_trans h13 h34
   have h24 : d₂ < d₄ := lt_trans h23 h34
-  let S : Finset ℝ := {d₁,d₂,d₃,d₄}
+  let S : Finset ℝ := {d₁, d₂, d₃, d₄}
   have hcard : S.card = 4 := by
     dsimp [S]
     simp [ne_of_lt h12, ne_of_lt h13, ne_of_lt h14,
@@ -81,11 +81,11 @@ theorem all_real_temporal_roots_in_unit_band {k d : ℝ}
     exact hm
   simp only [S, Finset.mem_insert, Finset.mem_singleton] at hmem
   rcases hmem with rfl | rfl | rfl | rfl
-  · constructor <;> linarith [h₁.1,h₁.2]
-  · constructor <;> linarith [h₂.1,h₂.2]
-  · constructor <;> linarith [h₃.1,h₃.2,hmax,hk]
+  · constructor <;> linarith [h₁.1, h₁.2]
+  · constructor <;> linarith [h₂.1, h₂.2]
+  · constructor <;> linarith [h₃.1, h₃.2, hmax, hk]
   · constructor
-    · linarith [h₄.1,hmax]
+    · linarith [h₄.1, hmax]
     · by_contra! hh
       have he : d = 0 := by linarith [h₄.2]
       rw [he] at hz₄
@@ -96,7 +96,7 @@ theorem all_real_temporal_roots_unit {k d : ℝ}
     (hd : determinant seed k d = 0) :
     MultiplierLaw d (unitMultiplier d) ∧
     Complex.normSq (unitMultiplier d) = 1 := by
-  obtain ⟨hlo,hhi⟩ := all_real_temporal_roots_in_unit_band hk hmax hd
+  obtain ⟨hlo, hhi⟩ := all_real_temporal_roots_in_unit_band hk hmax hd
   exact centered_unit_multiplier hlo hhi
 
 end

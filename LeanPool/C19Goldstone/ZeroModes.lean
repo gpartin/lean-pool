@@ -43,14 +43,14 @@ def chiPhase (b : ℝ) : Components ℝ :=
 /-- A constant matter-phase perturbation solves all four exact live tangent rows. -/
 theorem matter_phase_rows (b : ℝ) (n : ℕ) :
     RippleRows b 0 (fun _ => matterPhase b) n := by
-  have hzero (a : ℝ) : a - 2*a + a = 0 := by ring
+  have hzero (a : ℝ) : a - 2 * a + a = 0 := by ring
   simp [RippleRows, matterPhase, FirstDifference, SecondDifference,
     matterSpatial, chiSpatial, phaseMix, realMix, hzero]
 
 /-- A constant χ-phase perturbation solves all four exact live tangent rows. -/
 theorem chi_phase_rows (b : ℝ) (n : ℕ) :
     RippleRows b 0 (fun _ => chiPhase b) n := by
-  have hzero (a : ℝ) : a - 2*a + a = 0 := by ring
+  have hzero (a : ℝ) : a - 2 * a + a = 0 := by ring
   simp [RippleRows, chiPhase, FirstDifference, SecondDifference,
     matterSpatial, chiSpatial, phaseMix, realMix, hzero]
 
@@ -76,14 +76,14 @@ theorem matter_phase_exact_update {Site : Type} [Fintype Site]
     (g : C19Lattice Site) (x : ℝ) (n : ℕ) :
     let a := nativeModeHistory g seed (fun _ => 1) (fun _ => matterPhase seed) x
     let q := fun j => carrierLayer (carrier seed ^ j) (layer (a j).1 (a j).2)
-    LeanGauge.advance timeStep (c19Bond g) (q n) (q (n+1)) = q (n+2) :=
+    LeanGauge.advance timeStep (c19Bond g) (q n) (q (n + 1)) = q (n + 2) :=
   perturbed_history_exact g seed_background (fun _ => 1) (fun _ => matterPhase seed) x n
 
 theorem chi_phase_exact_update {Site : Type} [Fintype Site]
     (g : C19Lattice Site) (x : ℝ) (n : ℕ) :
     let a := nativeModeHistory g seed (fun _ => 1) (fun _ => chiPhase seed) x
     let q := fun j => carrierLayer (carrier seed ^ j) (layer (a j).1 (a j).2)
-    LeanGauge.advance timeStep (c19Bond g) (q n) (q (n+1)) = q (n+2) :=
+    LeanGauge.advance timeStep (c19Bond g) (q n) (q (n + 1)) = q (n + 2) :=
   perturbed_history_exact g seed_background (fun _ => 1) (fun _ => chiPhase seed) x n
 
 /-- The matter phase tangent is nonzero because the same occupied orbit has

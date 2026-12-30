@@ -51,7 +51,7 @@ theorem periodic_cycle_cells_diverge :
   refine tendsto_atTop.2 ?_
   intro B
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 ((tendsto_atTop.1
-    (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop)) (B-3))
+    (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop)) (B - 3))
   apply Filter.eventually_atTop.2
   refine ⟨N, ?_⟩
   intro n hn

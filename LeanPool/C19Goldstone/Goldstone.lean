@@ -49,7 +49,7 @@ unmodified nonlinear V3.7 trajectories at every finite elapsed step, for
 every launch strength. This closes the potential modal-to-history gap. -/
 theorem scaled_mode_exact_history {Site : Type} [Fintype Site]
     (g : C19Lattice Site) (φ : Site → ℝ) {k s : ℝ}
-    (hm : SpatialMode g k φ) (hk : k ∈ Ioo (0:ℝ) (1/8))
+    (hm : SpatialMode g k φ) (hk : k ∈ Ioo (0 : ℝ) (1 / 8))
     (hs : s ∈ slowBand ∨ s ∈ fastBand)
     (he : acoustic seed k s = 0) :
     let u := realHistory (tone k s) (scaledEigen k s)
@@ -59,7 +59,7 @@ theorem scaled_mode_exact_history {Site : Type} [Fintype Site]
     (∀ x n,
       let a := nativeModeHistory g seed φ u x
       let q := fun j => carrierLayer (carrier seed ^ j) (layer (a j).1 (a j).2)
-      LeanGauge.advance timeStep (c19Bond g) (q n) (q (n+1)) = q (n+2)) := by
+      LeanGauge.advance timeStep (c19Bond g) (q n) (q (n + 1)) = q (n + 2)) := by
   dsimp only
   let u := realHistory (tone k s) (scaledEigen k s)
   have hu (n : ℕ) : RippleRows seed k u n :=
@@ -94,15 +94,15 @@ structure PhaseBranch (lo hi s : ℝ) : Prop where
     atTop (𝓝 ((carrier seed).im * regularMatterPhase 0 s))
   physicalNonzero : (carrier seed).im * regularMatterPhase 0 s ≠ 0
   live : ∀ᶠ n in atTop, ∃ u : ℕ → Components ℝ,
-    LiveSound (periodicC19Geometry (n+3)) (axisRipple (n+3) 1) 0 seed
+    LiveSound (periodicC19Geometry (n + 3)) (axisRipple (n + 3) 1) 0 seed
       (periodicSymbol n) (periodicRoot lo hi s n) u ∧
     ModalRows seed (periodicSymbol n)
-      (-periodicSymbol n*periodicRoot lo hi s n)
+      (-periodicSymbol n * periodicRoot lo hi s n)
       (oddFactor (periodicSymbol n) (periodicRoot lo hi s n))
       (scaledEigen (periodicSymbol n) (periodicRoot lo hi s n))
   scaledLive : ∀ᶠ n in atTop,
-    let g := periodicC19Geometry (n+3)
-    let φ := axisRipple (n+3) 1
+    let g := periodicC19Geometry (n + 3)
+    let φ := axisRipple (n + 3) 1
     let u := realHistory (tone (periodicSymbol n) (periodicRoot lo hi s n))
       (scaledEigen (periodicSymbol n) (periodicRoot lo hi s n))
     ∀ m, HistoryDerivative φ (u m)
@@ -120,12 +120,12 @@ theorem phase_branch_of_isolated {lo hi s : ℝ} (hs : IsolatedSlope lo hi s)
     real_phase_launch_limit hs hb hband,
     real_phase_launch_nonzero hs hb, ?_, ?_⟩
   filter_upwards [periodic_root_exact hs, periodic_small_symbol] with n hn hk
-  obtain ⟨u,hu⟩ := exact_sound (periodic_spatial_mode n)
-    (axis_ripple_origin (n+3) 1) hk (hband _ hn.1) hn.2
-  exact ⟨u,hu,scaled_eigen_modal_rows hk (hband _ hn.1) hn.2⟩
+  obtain ⟨u, hu⟩ := exact_sound (periodic_spatial_mode n)
+    (axis_ripple_origin (n + 3) 1) hk (hband _ hn.1) hn.2
+  exact ⟨u, hu, scaled_eigen_modal_rows hk (hband _ hn.1) hn.2⟩
   filter_upwards [periodic_root_exact hs, periodic_small_symbol] with n hn hk
-  exact (scaled_mode_exact_history (periodicC19Geometry (n+3))
-    (axisRipple (n+3) 1) (periodic_spatial_mode n) hk
+  exact (scaled_mode_exact_history (periodicC19Geometry (n + 3))
+    (axisRipple (n + 3) 1) (periodic_spatial_mode n) hk
     (hband _ hn.1) hn.2).2.1
 
 /-- Two distinct exact live branches of the same occupied action have the
@@ -133,11 +133,11 @@ classical symmetry-to-gapless-mode certificate. No quantum particle or
 symmetry-breaking thermodynamic limit is claimed. -/
 theorem two_classical_phase_branches :
     ∃ slow fast : ℝ,
-      PhaseBranch (64/1000) (65/1000) slow ∧
-      PhaseBranch (2486/1000) (2487/1000) fast := by
-  obtain ⟨slow,hs⟩ := slow_slope_exists
-  obtain ⟨fast,hf⟩ := fast_slope_exists
-  refine ⟨slow,fast,?_,?_⟩
+      PhaseBranch (64 / 1000) (65 / 1000) slow ∧
+      PhaseBranch (2486 / 1000) (2487 / 1000) fast := by
+  obtain ⟨slow, hs⟩ := slow_slope_exists
+  obtain ⟨fast, hf⟩ := fast_slope_exists
+  refine ⟨slow, fast, ?_, ?_⟩
   · exact phase_branch_of_isolated hs (Or.inl hs.interior)
       (fun x hx => Or.inl hx) (by norm_num)
   · exact phase_branch_of_isolated hf (Or.inr hf.interior)

@@ -16,25 +16,25 @@ open C19Jeans C19Bogoliubov C19Core.CoarseGraining Complex Filter Set
 open scoped Topology
 noncomputable section
 
-def oddFactor (k s : ℝ) : ℂ := temporalOdd (-k*s) (tone k s)
+def oddFactor (k s : ℝ) : ℂ := temporalOdd (-k * s) (tone k s)
 
 /-- Scaling by the native odd temporal factor removes the singular amplitude
 normalization in the published eigenvector chart. -/
 def scaledEigen (k s : ℝ) : Components ℂ :=
   let f := oddFactor k s
-  let v := eigenComponents seed k (-k*s) f
-  ⟨f*v.matterRadial, f*v.matterAngular, f*v.chiRadial, f*v.chiAngular⟩
+  let v := eigenComponents seed k (-k * s) f
+  ⟨f * v.matterRadial, f * v.matterAngular, f * v.chiRadial, f * v.chiAngular⟩
 
-theorem odd_factor_sq {k s : ℝ} (hk : k ∈ Ioo (0:ℝ) (1/8))
+theorem odd_factor_sq {k s : ℝ} (hk : k ∈ Ioo (0 : ℝ) (1 / 8))
     (hs : s ∈ slowBand ∨ s ∈ fastBand) :
     oddFactor k s ^ 2 =
-      ((-k*s*(timeFactor-k*s) : ℝ) : ℂ) := by
+      ((-k * s * (timeFactor - k * s) : ℝ) : ℂ) := by
   have hz := (tone_laws hk hs).1
   have h := odd_sq hz
-  have he : -k*s*(timeFactor-k*s) = -k*s*(4/timeStep^2 + -k*s) := by
+  have he : -k * s * (timeFactor - k * s) = -k * s * (4 / timeStep ^ 2 + -k * s) := by
     unfold timeFactor
     ring
-  change temporalOdd (-k*s) (tone k s)^2 = _
+  change temporalOdd (-k * s) (tone k s) ^ 2 = _
   rw [he]
   exact h
 
@@ -42,12 +42,12 @@ theorem odd_factor_sq {k s : ℝ} (hk : k ∈ Ioo (0:ℝ) (1/8))
 at zero pitch. This identity is from the exact native modal matrix, not an
 inserted phase readout. -/
 theorem scaled_matter_angular_identity {k s : ℝ}
-    (hk : k ∈ Ioo (0:ℝ) (1/8))
+    (hk : k ∈ Ioo (0 : ℝ) (1 / 8))
     (hs : s ∈ slowBand ∨ s ∈ fastBand)
     (hp : phaseBlock seed s ≠ 0) :
     (scaledEigen k s).matterAngular =
       ((carrier seed).im : ℂ) *
-        ((s*(timeFactor-k*s) : ℝ) : ℂ) *
+        ((s * (timeFactor - k * s) : ℝ) : ℂ) *
         (regulatorGap seed s : ℂ) / (phaseBlock seed s : ℂ) := by
   have hf := odd_factor_sq hk hs
   have hk0 : (k : ℂ) ≠ 0 := by exact_mod_cast hk.1.ne'
@@ -63,8 +63,8 @@ theorem scaled_matter_angular_identity {k s : ℝ}
 squared rate; this includes its zero-rate endpoint. -/
 theorem carrier_multiplier_continuous : Continuous (harmonicPhaseStep timeStep) := by
   have he (K : ℝ) : harmonicPhaseStep timeStep K =
-      ((1-timeStep^2*K/2 : ℝ) : ℂ) +
-        ((timeStep*Real.sqrt (centeredPhaseRateSq timeStep K) : ℝ) : ℂ)*I := by
+      ((1 - timeStep ^ 2 * K / 2 : ℝ) : ℂ) +
+        ((timeStep * Real.sqrt (centeredPhaseRateSq timeStep K) : ℝ) : ℂ) * I := by
     simpa only [harmonicPhaseStep] using (Complex.re_add_im (harmonicPhaseStep timeStep K)).symm
   change Continuous (fun K : ℝ => harmonicPhaseStep timeStep K)
   simp_rw [he]
@@ -74,26 +74,26 @@ theorem carrier_multiplier_continuous : Continuous (harmonicPhaseStep timeStep) 
 theorem odd_factor_tendsto_zero {l r s : ℝ} (hs : IsolatedSlope l r s) :
     Tendsto (fun n => oddFactor (periodicSymbol n) (periodicRoot l r s n))
       atTop (𝓝 0) := by
-  have hrate : Tendsto (fun n => periodicSymbol n*periodicRoot l r s n)
+  have hrate : Tendsto (fun n => periodicSymbol n * periodicRoot l r s n)
       atTop (𝓝 0) := by
     simpa using periodic_symbol_tendsto_zero.mul (periodic_root_tendsto hs)
   have hcarrier : Tendsto (fun n => tone (periodicSymbol n) (periodicRoot l r s n))
-      atTop (𝓝 (1:ℂ)) := by
+      atTop (𝓝 (1 : ℂ)) := by
     have h := carrier_multiplier_continuous.continuousAt.tendsto.comp hrate
-    have hzero : harmonicPhaseStep timeStep 0 = (1:ℂ) := by
+    have hzero : harmonicPhaseStep timeStep 0 = (1 : ℂ) := by
       apply Complex.ext <;> simp [harmonicPhaseStep, centeredPhaseRateSq]
     simpa only [Function.comp_def, tone, unitMultiplier, neg_mul, neg_neg, hzero] using h
-  have hd : Tendsto (fun n => -periodicSymbol n*periodicRoot l r s n)
+  have hd : Tendsto (fun n => -periodicSymbol n * periodicRoot l r s n)
       atTop (𝓝 0) := by simpa using hrate.neg
-  have hf : ContinuousAt (fun p : ℝ × ℂ => temporalOdd p.1 p.2) (0,1) := by
+  have hf : ContinuousAt (fun p : ℝ × ℂ => temporalOdd p.1 p.2) (0, 1) := by
     unfold temporalOdd
     fun_prop (disch := norm_num [timeStep])
   have h := hf.tendsto.comp (hd.prodMk_nhds hcarrier)
-  have hzero : temporalOdd 0 (1:ℂ) = 0 := by norm_num [temporalOdd, timeStep]
+  have hzero : temporalOdd 0 (1 : ℂ) = 0 := by norm_num [temporalOdd, timeStep]
   simpa only [Function.comp_def, oddFactor, hzero] using h
 
 def regularMatterPhase (k s : ℝ) : ℝ :=
-  s*(timeFactor-k*s)*regulatorGap seed s / phaseBlock seed s
+  s * (timeFactor - k * s) * regulatorGap seed s / phaseBlock seed s
 
 theorem regular_matter_phase_limit {l r s : ℝ} (hs : IsolatedSlope l r s)
     (hb : s ∈ slowBand ∨ s ∈ fastBand) :
@@ -101,7 +101,7 @@ theorem regular_matter_phase_limit {l r s : ℝ} (hs : IsolatedSlope l r s)
       (periodicRoot l r s n)) atTop (𝓝 (regularMatterPhase 0 s)) := by
   have hroot := periodic_root_tendsto hs
   have hk := periodic_symbol_tendsto_zero
-  have hks : Tendsto (fun n => periodicSymbol n*periodicRoot l r s n)
+  have hks : Tendsto (fun n => periodicSymbol n * periodicRoot l r s n)
       atTop (𝓝 0) := by simpa using hk.mul hroot
   have hregcont : Continuous (regulatorGap seed) := by
     unfold regulatorGap
@@ -112,13 +112,13 @@ theorem regular_matter_phase_limit {l r s : ℝ} (hs : IsolatedSlope l r s)
   have hreg := hregcont.continuousAt.tendsto.comp hroot
   have hden := hphasecont.continuousAt.tendsto.comp hroot
   have hnum : Tendsto (fun n => periodicRoot l r s n *
-      (timeFactor-periodicSymbol n*periodicRoot l r s n) *
+      (timeFactor - periodicSymbol n * periodicRoot l r s n) *
       regulatorGap seed (periodicRoot l r s n)) atTop
-      (𝓝 (s*timeFactor*regulatorGap seed s)) := by
+      (𝓝 (s * timeFactor * regulatorGap seed s)) := by
     simpa using ((hroot.mul (tendsto_const_nhds.sub hks)).mul hreg)
   have hdiv := hnum.div hden (limiting_phase_block_nonzero hs hb)
   have hlim : regularMatterPhase 0 s =
-      s*timeFactor*regulatorGap seed s / phaseBlock seed s := by
+      s * timeFactor * regulatorGap seed s / phaseBlock seed s := by
     simp [regularMatterPhase]
   rw [hlim]
   apply hdiv.congr'
@@ -191,7 +191,7 @@ theorem scaled_chi_radial_limit {l r s : ℝ} (hs : IsolatedSlope l r s) :
       regulatorGap seed (periodicRoot l r s n)) atTop (𝓝 0) := by
     simpa using hk.mul hreg
   have hdiag : Tendsto (fun n => radialDiagonal seed (periodicSymbol n)
-      (-periodicSymbol n*periodicRoot l r s n)) atTop (𝓝 (chiRadial seed)) := by
+      (-periodicSymbol n * periodicRoot l r s n)) atTop (𝓝 (chiRadial seed)) := by
     have h := (tendsto_const_nhds (x := chiRadial seed)).add hprod
     have h' : Tendsto (fun n => chiRadial seed + periodicSymbol n *
         regulatorGap seed (periodicRoot l r s n)) atTop (𝓝 (chiRadial seed)) := by
@@ -205,12 +205,12 @@ theorem scaled_chi_radial_limit {l r s : ℝ} (hs : IsolatedSlope l r s) :
     fun_prop
   have hmix := hmixcont.continuousAt.tendsto.comp hk
   have hchi : chiRadial seed ≠ 0 :=
-    (lt_trans (by norm_num : (0:ℝ)<1) seed_chi_radial_bound).ne'
+    (lt_trans (by norm_num : (0 : ℝ)<1) seed_chi_radial_bound).ne'
   have hratio := hmix.div hdiag hchi
   have hratioC : Tendsto (fun n =>
       (realMix seed (periodicSymbol n) /
         radialDiagonal seed (periodicSymbol n)
-          (-periodicSymbol n*periodicRoot l r s n) : ℂ))
+          (-periodicSymbol n * periodicRoot l r s n) : ℂ))
       atTop (𝓝 ((realMix seed 0 / chiRadial seed : ℝ) : ℂ)) := by
     have h := Complex.continuous_ofReal.continuousAt.tendsto.comp hratio
     apply h.congr'
@@ -218,13 +218,13 @@ theorem scaled_chi_radial_limit {l r s : ℝ} (hs : IsolatedSlope l r s) :
     simp [Function.comp_def]
   have hf := odd_factor_tendsto_zero hs
   have hfinal := hf.mul hratioC
-  have hzero : (0:ℂ) * ((realMix seed 0 / chiRadial seed : ℝ) : ℂ) = 0 := zero_mul _
+  have hzero : (0 : ℂ) * ((realMix seed 0 / chiRadial seed : ℝ) : ℂ) = 0 := zero_mul _
   rw [hzero] at hfinal
   have hneg : Tendsto (fun n => -(oddFactor (periodicSymbol n)
       (periodicRoot l r s n) *
         (realMix seed (periodicSymbol n) /
           radialDiagonal seed (periodicSymbol n)
-            (-periodicSymbol n*periodicRoot l r s n) : ℂ))) atTop (𝓝 0) := by
+            (-periodicSymbol n * periodicRoot l r s n) : ℂ))) atTop (𝓝 0) := by
     simpa only [neg_zero] using hfinal.neg
   apply hneg.congr'
   filter_upwards [] with n
@@ -235,36 +235,36 @@ the published eigenvector cannot turn it into an externally imposed mode. -/
 theorem modal_rows_scale {b k d : ℝ} {f : ℂ} {u : Components ℂ}
     (hu : ModalRows b k d f u) (z : ℂ) :
     ModalRows b k d f
-      ⟨z*u.matterRadial, z*u.matterAngular, z*u.chiRadial, z*u.chiAngular⟩ := by
+      ⟨z * u.matterRadial, z * u.matterAngular, z * u.chiRadial, z * u.chiAngular⟩ := by
   unfold ModalRows at hu ⊢
   dsimp at hu ⊢
-  rcases hu with ⟨ha,hs,hc,he⟩
+  rcases hu with ⟨ha, hs, hc, he⟩
   refine ⟨?_, ?_, ?_, ?_⟩
-  · linear_combination z*ha
-  · linear_combination z*hs
-  · linear_combination z*hc
-  · linear_combination z*he
+  · linear_combination z * ha
+  · linear_combination z * hs
+  · linear_combination z * hc
+  · linear_combination z * he
 
 /-- At every certified finite-pitch acoustic root, the rescaled vector is
 still an eigenvector of the exact V3.7 live two-field first variation. -/
-theorem scaled_eigen_modal_rows {k s : ℝ} (hk : k ∈ Ioo (0:ℝ) (1/8))
+theorem scaled_eigen_modal_rows {k s : ℝ} (hk : k ∈ Ioo (0 : ℝ) (1 / 8))
     (hs : s ∈ slowBand ∨ s ∈ fastBand) (he : acoustic seed k s = 0) :
-    ModalRows seed k (-k*s) (oddFactor k s) (scaledEigen k s) := by
-  obtain ⟨hr,hp,hh⟩ := mode_nonsingular hk hs he
-  have hd : determinant seed k (-k*s) = 0 := by
+    ModalRows seed k (-k * s) (oddFactor k s) (scaledEigen k s) := by
+  obtain ⟨hr, hp, hh⟩ := mode_nonsingular hk hs he
+  have hd : determinant seed k (-k * s) = 0 := by
     rw [acoustic_native, he, mul_zero]
   have hmode := modal_rows_of_det seed_background (tone_laws hk hs).1 hd hr hp hh
   simpa [scaledEigen, oddFactor] using modal_rows_scale hmode (oddFactor k s)
 
 /-- The χ angular part follows from the exact mixed phase row. -/
 def chiPhaseRatio (s : ℝ) : ℝ :=
-  -(matterAmplitude seed*chiAmplitude seed*gamma)/regulatorGap seed s
+  -(matterAmplitude seed * chiAmplitude seed * gamma) / regulatorGap seed s
 
 theorem scaled_chi_angular_identity {k s : ℝ} (hk : 0 < k)
     (hr : regulatorGap seed s ≠ 0) :
     (scaledEigen k s).chiAngular =
       (chiPhaseRatio s : ℂ) * (scaledEigen k s).matterAngular := by
-  have hk0 : (k:ℂ) ≠ 0 := by exact_mod_cast hk.ne'
+  have hk0 : (k : ℂ) ≠ 0 := by exact_mod_cast hk.ne'
   have hr0 : (regulatorGap seed s : ℂ) ≠ 0 := by exact_mod_cast hr
   simp only [scaledEigen, eigenComponents, phase_diagonal_restore]
   unfold chiPhaseRatio phaseMix
@@ -280,11 +280,11 @@ theorem chi_phase_ratio_limit {l r s : ℝ} (hs : IsolatedSlope l r s)
     fun_prop
   have hreg := hc.continuousAt.tendsto.comp (periodic_root_tendsto hs)
   have hnum : Tendsto (fun _ : ℕ =>
-      -(matterAmplitude seed*chiAmplitude seed*gamma)) atTop
-      (𝓝 (-(matterAmplitude seed*chiAmplitude seed*gamma))) := tendsto_const_nhds
+      -(matterAmplitude seed * chiAmplitude seed * gamma)) atTop
+      (𝓝 (-(matterAmplitude seed * chiAmplitude seed * gamma))) := tendsto_const_nhds
   have hdiv := hnum.div hreg (regulator_gap_nonzero hb)
   have he : chiPhaseRatio s =
-      -(matterAmplitude seed*chiAmplitude seed*gamma)/regulatorGap seed s := rfl
+      -(matterAmplitude seed * chiAmplitude seed * gamma) / regulatorGap seed s := rfl
   rw [he]
   apply hdiv.congr'
   filter_upwards [] with n
