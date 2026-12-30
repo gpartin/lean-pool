@@ -4,6 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+
+module
+
+public import LeanPool.C19Bogoliubov.Bogoliubov
+
 /-!
 # Live two-field Bogoliubov-type dispersion on a cubic lattice
 
@@ -15,7 +20,3 @@ Main declarations: `C19Bogoliubov.bogoliubov_coefficients_positive`,
 Tags: mathematical-physics, continuum-limit, difference-equations, spectral-theory
 MSC: 37M05, 39A30, 35Q55
 -/
-
-module
-
-public import LeanPool.C19Bogoliubov.Bogoliubov

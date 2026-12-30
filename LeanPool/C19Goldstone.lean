@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+
+module
+
+public import LeanPool.C19Goldstone.Quartic
+public import LeanPool.C19Goldstone.MeasuredScale
+
 /-!
 # Classical gapless phase modes of an occupied cubic lattice
 
@@ -15,8 +21,3 @@ Main declarations: `C19Goldstone.two_classical_phase_branches`,
 Tags: mathematical-physics, symmetry, difference-equations, spectral-theory
 MSC: 37M05, 39A30, 35Q55
 -/
-
-module
-
-public import LeanPool.C19Goldstone.Quartic
-public import LeanPool.C19Goldstone.MeasuredScale
