@@ -1,0 +1,42 @@
+slug: c19-bogoliubov
+title: Live two-field Bogoliubov-type dispersion on a cubic lattice
+summary: >-
+  On prepared occupied orbits of the exact C19 centered update, two density-visible
+  acoustic branches are derived. Along a near-critical family, the slow branch's
+  measured squared frequency converges at each positive resolved axis wave number
+  to a quadratic-plus-quartic law with positive coefficients. The background
+  changes with refinement; no quantum superfluid or fixed-background continuum
+  limit is claimed.
+branch: mathematical physics
+entry_module: LeanPool.C19Bogoliubov
+authors:
+- G. D. Partin
+source:
+  title: LeanBogoliubovDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBogoliubovDerivation
+  github_repo: gpartin/LeanBogoliubovDerivation
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the target and scope; AI assistants wrote the Lean proof.
+main_declarations:
+- C19Bogoliubov.bogoliubov_coefficients_positive
+- C19Bogoliubov.bogoliubov_live_limit
+main_results:
+- declaration: C19Bogoliubov.bogoliubov_coefficients_positive
+  informal: The two coefficients in the resolved density-wave law are positive.
+- declaration: C19Bogoliubov.bogoliubov_live_limit
+  informal: Exact live modes on a near-critical occupied family converge in
+    squared frequency at each positive resolved axis wave number.
+tags:
+- mathematical-physics
+- continuum-limit
+- difference-equations
+- spectral-theory
+msc:
+- 37M05
+- 39A30
+- 35Q55

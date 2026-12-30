@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Live two-field Bogoliubov-type dispersion on a cubic lattice
+  description: Exact live C19 density-wave branches and near-critical measured-frequency convergence.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37M05
+  - 39A30
+  - 35Q55
+sources:
+- title: LeanBogoliubovDerivation
+  id: https://github.com/gpartin/LeanBogoliubovDerivation
+  relationship: other
+  note: Original MIT-licensed formalization at owner commit 49bc04b5bfc5b7b417d068f0439aea312151efdf.
+related_formalizations:
+- name: LeanPool C19Core
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
+  relationship: other
+  note: Accepted native action and centered update.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Bogoliubov.bogoliubov_live_limit
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the investigation and selected the target.
+review:
+  status: Owner Lean build and axiom audit passed
+  notes: LeanPool port review is pending.
