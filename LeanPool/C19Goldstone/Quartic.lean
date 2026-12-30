@@ -68,10 +68,10 @@ theorem all_real_temporal_roots_in_unit_band {k d : ℝ}
     rw [determinantPoly_eval]
     simp only [S, Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with rfl | rfl | rfl | rfl
-    exact hz₁
-    exact hz₂
-    exact hz₃
-    exact hz₄
+    · exact hz₁
+    · exact hz₂
+    · exact hz₃
+    · exact hz₄
   have hcomplete := (determinantPoly k).roots_eq_of_natDegree_le_card_of_ne_zero
     hroots (by rw [hcard]; exact determinantPoly_degree_le k) hp0
   have hmem : d ∈ S := by
